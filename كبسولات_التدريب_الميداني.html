@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 الكبسولات الذهبية الخمس - التدريب الميداني</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #8B5CF6;
+    --purple-light: #C4B5FD;
+    --purple-dark: #6D28D9;
+    --pink: #EC4899;
+    --pink-light: #FBCFE8;
+    --green: #10B981;
+    --green-light: #A7F3D0;
+    --yellow: #F59E0B;
+    --yellow-light: #FDE68A;
+    --blue: #3B82F6;
+    --blue-light: #BFDBFE;
+    --orange: #F97316;
+    --orange-light: #FED7AA;
+    --bg: #FDF4FF;
+    --card-shadow: 0 8px 32px rgba(139,92,246,0.15);
+    --radius: 24px;
+    --radius-sm: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== ANIMATED BACKGROUND ===== */
+  .bg-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: floatBubble linear infinite;
+  }
+  @keyframes floatBubble {
+    0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    10% { opacity: 0.12; }
+    90% { opacity: 0.08; }
+    100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #F59E0B 100%);
+    clip-path: ellipse(100% 85% at 50% 0%);
+    padding-bottom: 70px;
+  }
+  .header-stars {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    animation: starPulse 2s ease-in-out infinite;
+  }
+  @keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .header h1 {
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    margin: 12px 0 8px;
+    line-height: 1.3;
+  }
+  .header p {
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: rgba(255,255,255,0.92);
+    font-weight: 500;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50px;
+    padding: 6px 20px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    margin: -30px auto 40px;
+    padding: 0 16px;
+  }
+
+  /* ===== CAPSULE BUTTONS ===== */
+  .capsules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .capsule-btn {
+    position: relative;
+    border: none;
+    border-radius: var(--radius);
+    padding: 20px 12px 16px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: white;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .capsule-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: rgba(255,255,255,0.18);
+    border-radius: var(--radius) var(--radius) 60% 60%;
+  }
+  .capsule-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    border-radius: var(--radius);
+    transition: background 0.3s;
+  }
+  .capsule-btn:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.22), 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .capsule-btn:hover::after { background: rgba(255,255,255,0.08); }
+  .capsule-btn:active { transform: scale(0.97); }
+  .capsule-btn.active {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    outline: 4px solid rgba(255,255,255,0.5);
+    outline-offset: 2px;
+  }
+
+  .capsule-emoji { font-size: 2rem; display: block; position: relative; z-index: 1; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .capsule-label { position: relative; z-index: 1; line-height: 1.3; }
+
+  .btn-1 { background: linear-gradient(145deg, #8B5CF6, #6D28D9); }
+  .btn-2 { background: linear-gradient(145deg, #EC4899, #BE185D); }
+  .btn-3 { background: linear-gradient(145deg, #F59E0B, #D97706); }
+  .btn-4 { background: linear-gradient(145deg, #10B981, #047857); }
+  .btn-5 { background: linear-gradient(145deg, #3B82F6, #1D4ED8); }
+
+  /* ===== CHAPTER PANEL ===== */
+  .chapter-panel {
+    display: none;
+    animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .chapter-panel.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chapter-header {
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 24px 28px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 900;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+  }
+  .chapter-header .ch-emoji { font-size: 2rem; }
+
+  .ch-1 { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+  .ch-2 { background: linear-gradient(135deg, #EC4899, #F9A8D4); }
+  .ch-3 { background: linear-gradient(135deg, #F59E0B, #FCD34D); }
+  .ch-4 { background: linear-gradient(135deg, #10B981, #6EE7B7); }
+  .ch-5 { background: linear-gradient(135deg, #3B82F6, #93C5FD); }
+
+  /* ===== SECTION TABS ===== */
+  .section-tabs {
+    background: white;
+    padding: 16px 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.25s;
+    background: #f3f4f6;
+    color: #4b5563;
+  }
+  .tab-btn:hover { transform: scale(1.05); }
+  .tab-btn.active {
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  .tab-1.active { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+  .tab-2.active { background: linear-gradient(135deg, #EC4899, #DB2777); }
+  .tab-3.active { background: linear-gradient(135deg, #F59E0B, #D97706); }
+  .tab-4.active { background: linear-gradient(135deg, #10B981, #059669); }
+  .tab-5.active { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+
+  /* ===== CONTENT AREA ===== */
+  .content-area {
+    background: #fafafa;
+    border-radius: 0 0 var(--radius) var(--radius);
+    min-height: 300px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .section-content {
+    display: none;
+    padding: 24px 20px;
+    animation: fadeContent 0.4s ease forwards;
+  }
+  .section-content.active { display: block; }
+  @keyframes fadeContent {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== FLASHCARDS ===== */
+  .flashcards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .flashcard {
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+    cursor: default;
+  }
+  .flashcard:hover {
+    transform: translateY(-5px) rotate(0.5deg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .flashcard::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+  }
+  .flashcard::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -10px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .fc-term {
+    font-size: 1rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .fc-term-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .fc-def {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+  }
+  .fc-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .fc-purple { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+  .fc-pink { background: linear-gradient(135deg, #EC4899, #DB2777); }
+  .fc-green { background: linear-gradient(135deg, #10B981, #059669); }
+  .fc-yellow { background: linear-gradient(135deg, #F59E0B, #D97706); color: #1f2937; }
+  .fc-yellow .fc-term, .fc-yellow .fc-def, .fc-yellow .fc-tag { color: #1f2937; }
+  .fc-yellow .fc-term { color: #1f2937; }
+  .fc-yellow .fc-def { color: rgba(31,41,55,0.85); }
+  .fc-blue { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+  .fc-orange { background: linear-gradient(135deg, #F97316, #EA580C); }
+  .fc-teal { background: linear-gradient(135deg, #14B8A6, #0D9488); }
+  .fc-rose { background: linear-gradient(135deg, #F43F5E, #E11D48); }
+  .fc-indigo { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+  .fc-cyan { background: linear-gradient(135deg, #06B6D4, #0891B2); }
+  .fc-violet { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .fc-lime { background: linear-gradient(135deg, #65A30D, #4D7C0F); }
+  .fc-amber { background: linear-gradient(135deg, #D97706, #B45309); }
+  .fc-sky { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
+  .fc-fuchsia { background: linear-gradient(135deg, #D946EF, #C026D3); }
+  .fc-emerald { background: linear-gradient(135deg, #059669, #047857); }
+  .fc-coral { background: linear-gradient(135deg, #FB7185, #F43F5E); }
+
+  /* Wide cards */
+  .fc-full {
+    grid-column: 1 / -1;
+  }
+
+  /* ===== COMPARISON CARDS ===== */
+  .compare-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border-right: 6px solid;
+    transition: transform 0.3s;
+  }
+  .compare-card:hover { transform: translateX(-4px); }
+  .compare-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .compare-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .compare-col {
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+  .compare-col-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px dashed rgba(0,0,0,0.1);
+  }
+  .col-a { background: #F5F3FF; border: 2px solid #C4B5FD; }
+  .col-a .compare-col-title { color: #7C3AED; }
+  .col-b { background: #FDF2F8; border: 2px solid #F9A8D4; }
+  .col-b .compare-col-title { color: #BE185D; }
+  .col-c { background: #ECFDF5; border: 2px solid #6EE7B7; }
+  .col-c .compare-col-title { color: #047857; }
+
+  /* ===== INSTITUTIONS CARDS ===== */
+  .inst-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .inst-card:hover {
+    border-color: #C4B5FD;
+    transform: translateX(-4px);
+    box-shadow: 0 6px 20px rgba(139,92,246,0.15);
+  }
+  .inst-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .inst-body .inst-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #1f2937;
+    margin-bottom: 5px;
+  }
+  .inst-body .inst-desc {
+    font-size: 0.88rem;
+    color: #4b5563;
+    line-height: 1.65;
+    font-weight: 500;
+  }
+
+  /* ===== LIST CARDS ===== */
+  .list-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .list-title {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1f2937;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid;
+  }
+  .list-items { display: flex; flex-direction: column; gap: 8px; }
+  .list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #374151;
+    transition: transform 0.2s;
+  }
+  .list-item:hover { transform: translateX(-4px); }
+  .list-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .sec-divider {
+    text-align: center;
+    margin: 28px 0 18px;
+    position: relative;
+  }
+  .sec-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #C4B5FD, transparent);
+  }
+  .sec-divider span {
+    position: relative;
+    background: #fafafa;
+    padding: 0 16px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #7C3AED;
+  }
+
+  /* ===== SCIENTIST CARD ===== */
+  .scientist-card {
+    background: linear-gradient(135deg, #F5F3FF, #FDF2F8);
+    border: 2px solid #C4B5FD;
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: transform 0.3s;
+  }
+  .scientist-card:hover { transform: scale(1.02); }
+  .scientist-name {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #7C3AED;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scientist-desc {
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .hb-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .hb-purple { background: #F5F3FF; border: 2px solid #C4B5FD; color: #4C1D95; }
+  .hb-pink { background: #FDF2F8; border: 2px solid #F9A8D4; color: #831843; }
+  .hb-green { background: #ECFDF5; border: 2px solid #6EE7B7; color: #064E3B; }
+  .hb-yellow { background: #FFFBEB; border: 2px solid #FCD34D; color: #78350F; }
+  .hb-blue { background: #EFF6FF; border: 2px solid #BFDBFE; color: #1E3A8A; }
+
+  /* ===== EQUATION CARD ===== */
+  .eq-card {
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    color: white;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(124,58,237,0.35);
+  }
+  .eq-title { font-weight: 800; font-size: 1rem; margin-bottom: 12px; opacity: 0.9; }
+  .eq-formula {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 700;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    line-height: 1.8;
+  }
+  .eq-plus {
+    display: inline-block;
+    margin: 0 6px;
+    font-size: 1.1rem;
+    color: #FCD34D;
+  }
+
+  /* ===== STEPS CARD ===== */
+  .steps-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .steps-title {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1f2937;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 900;
+    font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text {
+    flex: 1;
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.65;
+    font-weight: 500;
+    padding-top: 4px;
+  }
+  .step-text strong { font-weight: 800; color: #1f2937; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #9CA3AF;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .capsules-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .flashcards-grid { grid-template-columns: 1fr; }
+    .compare-table { grid-template-columns: 1fr; }
+    .section-tabs { gap: 8px; }
+    .tab-btn { font-size: 0.8rem; padding: 7px 12px; }
+    .chapter-header { padding: 18px 20px; }
+    .flashcard { padding: 16px; }
+    .fc-term { font-size: 0.92rem; }
+    .fc-def { font-size: 0.86rem; }
+  }
+
+  /* ===== SCROLL BAR ===== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #C4B5FD; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-bubbles" id="bgBubbles"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-stars">✨🌟✨</div>
+  <h1>🎓 الكبسولات الذهبية الخمس<br>ليلة الامتحان</h1>
+  <p>مادة التدريب الميداني · التربية الخاصة</p>
+  <div class="header-badge">🚀 اختاري فصلك وابدئي المذاكرة</div>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- CAPSULE BUTTONS -->
+  <div class="capsules-grid" id="capsulesGrid">
+    <button class="capsule-btn btn-1" onclick="openChapter(1)">
+      <span class="capsule-emoji">🎈</span>
+      <span class="capsule-label">كبسولة الفصل الأول<br><small style="font-weight:600;opacity:0.85">مفاهيم التربية الخاصة</small></span>
+    </button>
+    <button class="capsule-btn btn-2" onclick="openChapter(2)">
+      <span class="capsule-emoji">🎁</span>
+      <span class="capsule-label">كبسولة الفصل الثاني<br><small style="font-weight:600;opacity:0.85">الأهداف التعليمية</small></span>
+    </button>
+    <button class="capsule-btn btn-3" onclick="openChapter(3)">
+      <span class="capsule-emoji">⚡</span>
+      <span class="capsule-label">كبسولة الفصل الثالث<br><small style="font-weight:600;opacity:0.85">الإدارة الصفية</small></span>
+    </button>
+    <button class="capsule-btn btn-4" onclick="openChapter(4)">
+      <span class="capsule-emoji">⭐</span>
+      <span class="capsule-label">كبسولة الفصل الرابع<br><small style="font-weight:600;opacity:0.85">الأنشطة التعليمية</small></span>
+    </button>
+    <button class="capsule-btn btn-5" onclick="openChapter(5)">
+      <span class="capsule-emoji">📊</span>
+      <span class="capsule-label">كبسولة الفصل الخامس<br><small style="font-weight:600;opacity:0.85">التقويم</small></span>
+    </button>
+  </div>
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <div class="chapter-panel" id="chapter-1">
+    <div class="chapter-header ch-1">
+      <span class="ch-emoji">🎈</span>
+      الفصل الأول: مفاهيم التربية الخاصة وفئاتها
+    </div>
+    <div class="section-tabs" id="tabs-1">
+      <button class="tab-btn tab-1 active" onclick="openSection(1,'defs')">🧠 التعريفات</button>
+      <button class="tab-btn tab-1" onclick="openSection(1,'scientists')">🔬 العلماء</button>
+      <button class="tab-btn tab-1" onclick="openSection(1,'compare')">⚖️ المقارنات</button>
+      <button class="tab-btn tab-1" onclick="openSection(1,'places')">🏢 البيئات</button>
+    </div>
+    <div class="content-area">
+      <!-- DEFS -->
+      <div class="section-content active" id="ch1-defs">
+        <div class="flashcards-grid">
+          <div class="flashcard fc-purple">
+            <div class="fc-tag">تعريف أساسي</div>
+            <div class="fc-term"><span class="fc-term-icon">💜</span>التربية الخاصة</div>
+            <div class="fc-def">نمط من الخدمات والبرامج التربوية تتضمن تعديلات خاصة في المناهج أو الوسائل أو طرق التعليم استجابة للحاجات الخاصة لمجموع الأطفال الذين لا يستطيعون مسايرة متطلبات برامج التربية العادية.</div>
+          </div>
+          <div class="flashcard fc-pink">
+            <div class="fc-tag">Talent and Giftedness</div>
+            <div class="fc-term"><span class="fc-term-icon">🌟</span>الموهبة والتفوق</div>
+            <div class="fc-def">الشخص الذي لديه قدرة بارزة ومتميزة عن أقرانه في مجال أو أكثر من مجالات الذكاء أو التفكير الإبداعي أو التحصيل الدراسي أو المهارات والقدرات الخاصة.</div>
+          </div>
+          <div class="flashcard fc-orange">
+            <div class="fc-tag">Mental Handicap</div>
+            <div class="fc-term"><span class="fc-term-icon">🧠</span>الإعاقة العقلية</div>
+            <div class="fc-def">حالة تشير إلى جوانب قصور ملموسة في الأداء الوظيفي الحالي للفرد، وتتصف بأداء عقلي دون المتوسط بشكل واضح <strong>(درجة ذكاء 75 فما دون)</strong>، وتكون متلازمة مع قصور في مجالين أو أكثر من مجالات المهارات التكيفية مثل: المهارات الاجتماعية، العناية الذاتية، الحياة المنزلية، الصحة والسلامة، التوجيه الذاتي، المهارات الأكاديمية.</div>
+          </div>
+          <div class="flashcard fc-blue">
+            <div class="fc-tag">Hearing Impairment</div>
+            <div class="fc-term"><span class="fc-term-icon">👂</span>الإعاقة السمعية</div>
+            <div class="fc-def">تشمل كلاً من الصمم والضعف السمعي؛ <strong>الأصم</strong> هو من يعاني من عجز سمعي يعيقه عن معالجة المعلومات اللغوية عبر السمع سواء بالسماعة أو بدونها، و<strong>ضعيف السمع</strong> هو من يوجد لديه بقايا سمعية تمكنه من معالجة المعلومات اللغوية باستعمال السماعة.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">Visual Impairment</div>
+            <div class="fc-term"><span class="fc-term-icon">👁️</span>الإعاقة البصرية</div>
+            <div class="fc-def"><strong>الكفيف</strong> هو الشخص الذي تقل حدة إبصاره بأقوى العينين بعد التصحيح عن <strong>6/60 متراً (20/200 قدم)</strong>، أو يقل مجاله البصري عن زاوية مقدارها <strong>20 درجة</strong>.</div>
+          </div>
+          <div class="flashcard fc-green">
+            <div class="fc-tag">Physical Impairment</div>
+            <div class="fc-term"><span class="fc-term-icon">🦽</span>الإعاقة الحركية</div>
+            <div class="fc-def">الأطفال الذين يتشكل لديهم عائق يحرمهم من القيام بوظائفهم الجسمية والحركية بشكل عادي، مما يستدعي توفير خدمات متخصصة للتعلم.</div>
+          </div>
+          <div class="flashcard fc-rose">
+            <div class="fc-tag">Emotional Impairment</div>
+            <div class="fc-term"><span class="fc-term-icon">💢</span>الإعاقة الانفعالية</div>
+            <div class="fc-def">الطفل المضطرب هو الذي يظهر سلوكاً مؤذياً وضاراً بحيث يؤثر على تحصيله الأكاديمي أو على تحصيل أقرانه.</div>
+          </div>
+          <div class="flashcard fc-indigo">
+            <div class="fc-tag">Autism</div>
+            <div class="fc-term"><span class="fc-term-icon">♾️</span>التوحد</div>
+            <div class="fc-def">طفل تظهر لديه مظاهر أساسية <strong>قبل سن 36 شهراً</strong>، مثل الإخفاق في تنمية القدرة على الكلام، الانطواء، الانعزال، وجود سلوكيات نمطية متكررة غير هادفة، وعدم القدرة على تكوين علاقات واقعية.</div>
+          </div>
+          <div class="flashcard fc-cyan">
+            <div class="fc-tag">Learning Disabilities</div>
+            <div class="fc-term"><span class="fc-term-icon">📚</span>صعوبات التعلم</div>
+            <div class="fc-def">اضطرابات في واحدة أو أكثر من العمليات النفسية الأساسية التي تتضمن فهم واستخدام اللغة المكتوبة أو المنطوقة، وتظهر في اضطرابات السمع والتفكير والكلام والقراءة والتهجئة والحساب، ولا تعود لأسباب تتعلق بالإعاقة العقلية أو السمعية أو البصرية.</div>
+          </div>
+          <div class="flashcard fc-violet">
+            <div class="fc-tag">اضطراب لغوي</div>
+            <div class="fc-term"><span class="fc-term-icon">🗣️</span>اضطرابات النطق أو اللغة</div>
+            <div class="fc-def">اضطراب ملحوظ في النطق أو الصوت أو الطلاقة الكلامية أو تأخر لغوي أو عدم تطور اللغة التعبيرية أو الاستيعابية.</div>
+          </div>
+          <div class="flashcard fc-amber">
+            <div class="fc-tag">Exceptionalities</div>
+            <div class="fc-term"><span class="fc-term-icon">⭐</span>الحالات الخاصة</div>
+            <div class="fc-def">مصطلح واسع يشمل الذين ينخفض أداؤهم عن الآخرين (المعوقين) والذين يكون أداؤهم أحسن من الآخرين (الموهوبين والمتفوقين).</div>
+          </div>
+          <div class="flashcard fc-sky">
+            <div class="fc-tag">الاستقلالية</div>
+            <div class="fc-term"><span class="fc-term-icon">🕊️</span>الاستقلالية</div>
+            <div class="fc-def">الوضعية التي يصل إليها الفرد وتجعله قادراً على تلبية حاجياته ورغباته بمفرده مع الاستغناء عن المساعدة الاجتماعية.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENTISTS -->
+      <div class="section-content" id="ch1-scientists">
+        <div class="highlight-box hb-purple">
+          <div class="hb-icon">📖</div>
+          <div>يركز الفصل الأول على المهنة كرسالة مقدسة، حيث ذُكر أنها <strong>"تقترب من رسالة الأنبياء والرسل عليهم السلام"</strong>، مما يُؤطر التربية الخاصة كرسالة إنسانية وإيمانية سامية.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🎯 النظرة الفلسفية للفصل الأول</div>
+          <div class="scientist-desc">يُركز الفصل على تأسيس المفاهيم الجوهرية لفئات التربية الخاصة، وصياغة تعريفاتها الدقيقة وفق المعايير الدولية المعتمدة، مع التركيز على أن معلم التربية الخاصة يتحمل رسالة أخلاقية ومهنية عالية المستوى تستوجب السمات الشخصية والأخلاقية والأكاديمية المتميزة.</div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="section-content" id="ch1-compare">
+        <div class="compare-card" style="border-color:#8B5CF6;">
+          <div class="compare-title" style="color:#7C3AED;">⚖️ الفرق الثلاثي الجوهري</div>
+          <div class="compare-table">
+            <div class="compare-col col-a">
+              <div class="compare-col-title">الضعف (Impairment)</div>
+              يشير إلى محدودية الوظيفة وبخاصة الحالات التي تعزى للعجز الحسي كالضعف السمعي أو البصري.
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">العجز (Disability)</div>
+              يشير إلى تشوه جسدي أو مشكلة خطيرة في التعلم أو التكيف الاجتماعي نتيجة وجود الضعف، ويستخدم غالباً للإشارة للصعوبات الجسمية.
+            </div>
+            <div class="compare-col col-a" style="grid-column:1/-1; background:#FDF4FF; border-color:#A78BFA;">
+              <div class="compare-col-title" style="color:#7C3AED;">الإعاقة (Handicap)</div>
+              يستخدم للإشارة إلى المشكلات في التعلم أو السلوك الاجتماعي، ولذلك يقال اضطراب لغوي أو اضطراب تعلمي.
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#EC4899;">
+          <div class="compare-title" style="color:#BE185D;">📋 تصنيف سمات معلم التربية الخاصة</div>
+          <div class="flashcards-grid">
+            <div class="flashcard fc-purple">
+              <div class="fc-tag">السمات الشخصية</div>
+              <div class="fc-term"><span class="fc-term-icon">💜</span>السمات الشخصية</div>
+              <div class="fc-def">التنظيم، الإبداع، البديهة (استشعار المشكلات الكامنة)، الهدوء، الاهتمام بالتفاصيل الصغيرة، الالتزام بجدول زمني، القدرة على التكيف، الحس الفكاهي، التعاون، مهارات التواصل، التعاطف، الصبر.</div>
+            </div>
+            <div class="flashcard fc-pink">
+              <div class="fc-tag">الخصائص الأخلاقية</div>
+              <div class="fc-term"><span class="fc-term-icon">🌸</span>الخصائص الأخلاقية</div>
+              <div class="fc-def">الإخلاص، الأمانة، الدقة، عدم التمييز بين الطلاب، عدم إفشاء الأسرار، احترام الطلاب وآرائهم.</div>
+            </div>
+            <div class="flashcard fc-blue">
+              <div class="fc-tag">الخصائص الأكاديمية</div>
+              <div class="fc-term"><span class="fc-term-icon">🎓</span>الخصائص الأكاديمية</div>
+              <div class="fc-def">المعرفة بالمقاييس النفسية، الخبرة في تطبيق الاختبارات، القدرة على تفسير نتائج الاختبارات، القدرة على تفسير السلوك (بيئي أم ناتج عن إعاقة)، امتلاك مهارات التشخيص: النظرة التشخيصية، الاستماع التشخيصي، الأسئلة التشخيصية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="section-content" id="ch1-places">
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#F5F3FF;">🏫</div>
+          <div class="inst-body">
+            <div class="inst-title">مدارس التربية الخاصة المستقلة</div>
+            <div class="inst-desc">مدارس مخصصة لكل فئة على حدة تبعاً لنوع الإعاقة، مثل مدارس المكفوفين، ومدارس الصم، ومدارس المعاقين ذهنياً.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FDF2F8;">🤝</div>
+          <div class="inst-body">
+            <div class="inst-title">فصول التعليم العام (بيئة الدمج)</div>
+            <div class="inst-desc">الفصول العادية التي يتم فيها دمج ذوي الاحتياجات الخاصة مع أقرانهم العاديين مع تقديم دعم علمي مكثف لمعلمي التربية الخاصة ومعلمي التعليم العام.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#ECFDF5;">🏥</div>
+          <div class="inst-body">
+            <div class="inst-title">مراكز الرعاية والتأهيل</div>
+            <div class="inst-desc">المؤسسات التي تقدم برامج الوقاية من الإعاقة وبرامج الرعاية المبكرة.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFFBEB;">📋</div>
+          <div class="inst-body">
+            <div class="inst-title">الخطة التربوية الفردية</div>
+            <div class="inst-desc">هي البيئة التنظيمية التي يتم على أساسها إعداد طرائق التدريس والبرامج التعليمية والوسائل التكنولوجية الخاصة بكل فئة.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#EFF6FF;">👁️</div>
+          <div class="inst-body">
+            <div class="inst-title">البيئة التعليمية للمعاقين بصرياً</div>
+            <div class="inst-desc">يجب أن توفر خبرات بديلة تتيح تفاعلاً مباشراً مع الأشياء، واستخدام مواد ملموسة لربط التعلم المجرد بالواقع.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFF7ED;">♿</div>
+          <div class="inst-body">
+            <div class="inst-title">البيئة التعليمية للمعاقين حركياً</div>
+            <div class="inst-desc">يجب ترتيب الغرفة بحيث يمكن للجميع التحرك بسهولة، وتوفير بدائل للتعلم الحركي الدقيق.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <div class="chapter-panel" id="chapter-2">
+    <div class="chapter-header ch-2">
+      <span class="ch-emoji">🎁</span>
+      الفصل الثاني: الأهداف التعليمية ومجالاتها
+    </div>
+    <div class="section-tabs" id="tabs-2">
+      <button class="tab-btn tab-2 active" onclick="openSection(2,'defs')">🧠 التعريفات</button>
+      <button class="tab-btn tab-2" onclick="openSection(2,'scientists')">🔬 العلماء</button>
+      <button class="tab-btn tab-2" onclick="openSection(2,'compare')">⚖️ المقارنات</button>
+      <button class="tab-btn tab-2" onclick="openSection(2,'places')">🏢 البيئات</button>
+    </div>
+    <div class="content-area">
+      <!-- DEFS -->
+      <div class="section-content active" id="ch2-defs">
+        <div class="flashcards-grid">
+          <div class="flashcard fc-pink">
+            <div class="fc-tag">Instructional Objectives</div>
+            <div class="fc-term"><span class="fc-term-icon">🎯</span>الأهداف التعليمية</div>
+            <div class="fc-def">صياغات لغوية تصف التغييرات المرغوبة المتوقع إحداثها في جوانب نمو المتعلم (المعرفية، المهارية، والوجدانية) نتيجة مروره بخبرات التعليم والتعلم التي تتيحها المناهج.</div>
+          </div>
+          <div class="flashcard fc-purple">
+            <div class="fc-tag">Educational Goals</div>
+            <div class="fc-term"><span class="fc-term-icon">🏆</span>الأهداف التربوية</div>
+            <div class="fc-def">هي الغايات والمقاصد والنتائج المرغوبة لأي مؤسسة أو برنامج تربوي يُرجى تحقيقها.</div>
+          </div>
+          <div class="flashcard fc-blue">
+            <div class="fc-tag">Behavioral Objective</div>
+            <div class="fc-term"><span class="fc-term-icon">📐</span>الهدف السلوكي / الإجرائي</div>
+            <div class="fc-def">هدف مصاغ صياغة إجرائية تحدد مستوى التغيير المراد إحداثه في الفرد (معرفياً أو مهارياً أو وجدانياً)، بحيث يظهر ذلك في سلوكه، ويمكن قياسه وتقويمه.</div>
+          </div>
+          <div class="flashcard fc-orange">
+            <div class="fc-tag">Cognitive Domain</div>
+            <div class="fc-term"><span class="fc-term-icon">🧠</span>المجال المعرفي</div>
+            <div class="fc-def">يشمل الأهداف التعليمية المتعلقة بجوانب النمو المعرفية والعقلية، والتي تتعامل مع عمليات التعرف على المعلومات واسترجاعها وتطوير القدرات العقلية.</div>
+          </div>
+          <div class="flashcard fc-green">
+            <div class="fc-tag">Affective Domain</div>
+            <div class="fc-term"><span class="fc-term-icon">💚</span>المجال الوجداني</div>
+            <div class="fc-def">يشمل الأهداف التعليمية المرتبطة بجوانب النمو العاطفية، من ميول واتجاهات وقيم وتقدير.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">Psychomotor Domain</div>
+            <div class="fc-term"><span class="fc-term-icon">🤸</span>المجال النفسحركي (المهاري)</div>
+            <div class="fc-def">يشمل الأهداف التعليمية المتعلقة بجوانب النمو النفسية الحركية التي تتطلب تآزراً حسياً وحركياً، كمهارات تعلم المهارات العلمية واليدوية.</div>
+          </div>
+        </div>
+
+        <div class="sec-divider"><span>⭐ مستويات المجال المعرفي (تصنيف بلوم)</span></div>
+        <div class="list-card">
+          <div class="list-title" style="border-color:#8B5CF6;">🧠 تصنيف بلوم للمجال المعرفي (من الأدنى للأعلى)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#F5F3FF;">
+              <div class="list-dot" style="background:#8B5CF6;">1</div>
+              <div><strong>المعرفة (التذكر):</strong> القدرة على تذكر المعلومات بنفس صورتها السابقة.</div>
+            </div>
+            <div class="list-item" style="background:#FDF2F8;">
+              <div class="list-dot" style="background:#EC4899;">2</div>
+              <div><strong>الاستيعاب (الفهم):</strong> القدرة على إدراك المعاني وترجمة الأفكار وتفسيرها والتنبؤ بنتائجها.</div>
+            </div>
+            <div class="list-item" style="background:#FFFBEB;">
+              <div class="list-dot" style="background:#F59E0B;">3</div>
+              <div><strong>التطبيق:</strong> قدرة الفرد على استخدام معلومات مجردة وقواعد في حل مشكلة أو التعامل مع موقف جديد.</div>
+            </div>
+            <div class="list-item" style="background:#ECFDF5;">
+              <div class="list-dot" style="background:#10B981;">4</div>
+              <div><strong>التحليل:</strong> قدرة الفرد على الفحص المدقق للمادة وتجزئتها لعناصرها وفهم البناء التنظيمي لها.</div>
+            </div>
+            <div class="list-item" style="background:#EFF6FF;">
+              <div class="list-dot" style="background:#3B82F6;">5</div>
+              <div><strong>التركيب:</strong> القدرة على تجميع الأجزاء لتكوين كل متكامل ذي معنى، أو تأليف شيء جديد.</div>
+            </div>
+            <div class="list-item" style="background:#FFF7ED;">
+              <div class="list-dot" style="background:#F97316;">6</div>
+              <div><strong>التقويم:</strong> القدرة على إصدار حكم على موضوع ما أو حل لمشكلة معينة.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-title">⚡ معادلة الهدف السلوكي</div>
+          <div class="eq-formula">
+            أَن <span class="eq-plus">+</span> فعل سلوكي <span class="eq-plus">+</span> المتعلم <span class="eq-plus">+</span> المعلومة أو الخبرة <span class="eq-plus">+</span> معيار (مستوى الأداء المطلوب)
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENTISTS -->
+      <div class="section-content" id="ch2-scientists">
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 بنيامين بلوم (Bloom)</div>
+          <div class="scientist-desc">العالم الذي صنّف الأهداف التعليمية إلى ثلاثة مجالات رئيسية تمثل جوانب النمو: المعرفي، الوجداني، النفسحركي.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 ديفيد كراثوهل (Krathwohl)</div>
+          <div class="scientist-desc">العالم الذي وضع التصنيف الشهير لمستويات المجال الوجداني الخمسة.</div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="section-content" id="ch2-compare">
+        <div class="compare-card" style="border-color:#EC4899;">
+          <div class="compare-title" style="color:#BE185D;">⏱️ الفرق بين الأهداف قريبة ومدى بعيدة المدى</div>
+          <div class="compare-table">
+            <div class="compare-col col-a">
+              <div class="compare-col-title">قريبة المدى (Short term)</div>
+              لا تحتاج وقتاً طويلاً لتحقيقها، مثل مستويات التذكر والفهم، ويمكن اكتسابها في موقف تعليمي واحد.
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">بعيدة المدى (Long term)</div>
+              هي المقاصد والغايات التي تستغرق وقتاً طويلاً، مثل تنمية الاتجاهات والقيم في المجال الوجداني، أو اكتساب مهارات التفكير العلمي.
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#10B981;">
+          <div class="compare-title" style="color:#047857;">📏 الفرق بين الأفعال السلوكية وغير السلوكية</div>
+          <div class="compare-table">
+            <div class="compare-col col-c">
+              <div class="compare-col-title">✅ أفعال سلوكية (تخضع للقياس)</div>
+              يذكر، يحدد، يشرح، يطبق، يحلل، يصمم، يقيم
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">❌ أفعال غير سلوكية (يصعب قياسها)</div>
+              يدرك، يعتقد، ينوي، يظن
+            </div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#EC4899;">💚 مستويات المجال الوجداني (تصنيف كراثوهل)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">1</div><div><strong>الاستقبال:</strong> استعداد المتعلم للاهتمام بظاهرة أو مثير معين.</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">2</div><div><strong>الاستجابة:</strong> المشاركة الإيجابية والتفاعل مع الموقف.</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">3</div><div><strong>التقييم (إعطاء قيمة):</strong> القيمة التي يعطيها المتعلم لشيء أو سلوك معين.</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">4</div><div><strong>التنظيم (التنظيم القيمي):</strong> الجمع بين أكثر من قيمة وحل التناقضات بينها.</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">5</div><div><strong>التمييز بنظام قيمي مركب:</strong> تكوّن نظام وجداني يضبط سلوك الفرد لفترة طويلة.</div></div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#F59E0B;">🤸 مستويات المجال النفسحركي (المهاري)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">1</div><div><strong>التقليد / المحاكاة:</strong> محاكاة حركات المعلم.</div></div>
+            <div class="list-item" style="background:#FFF7ED;"><div class="list-dot" style="background:#F97316;">2</div><div><strong>الممارسة (التناول):</strong> أداء الحركات وفق توجيهات محددة وتحت إشراف.</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">3</div><div><strong>الأداء بدقة:</strong> التنسيق الحسي الحركي وزيادة السرعة دون أخطاء.</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">4</div><div><strong>الأداء المميز (الارتجال):</strong> أداء المهارة بطرق مبتكرة وبأقل مجهود.</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">5</div><div><strong>الأداء الطبيعي:</strong> الوصول لمستوى رفيع يكون فيه الأداء شبه طبيعي وبعيد عن التعقيد.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="section-content" id="ch2-places">
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FDF2F8;">📚</div>
+          <div class="inst-body">
+            <div class="inst-title">منظومة المنهج</div>
+            <div class="inst-desc">البيئة الكبرى التي تمثل فيها الأهداف الركن الأول والأهم، وبناءً عليها تتحدد المادة التعليمية والأنشطة والتقويم.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#F5F3FF;">🏛️</div>
+          <div class="inst-body">
+            <div class="inst-title">مؤسسات التعليم بالدولة</div>
+            <div class="inst-desc">الجهات المسؤولة عن تحديد المقاصد ونظام التعليم والمناهج في أي بلد.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#ECFDF5;">🏫</div>
+          <div class="inst-body">
+            <div class="inst-title">البيئة الصفية (قاعة النشاط)</div>
+            <div class="inst-desc">المكان الذي يتم فيه تحويل الأهداف التعليمية العامة إلى أهداف سلوكية إجرائية تُنفذ من خلال الأنشطة اليومية.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFFBEB;">💻</div>
+          <div class="inst-body">
+            <div class="inst-title">معمل الوسائط التعليمية</div>
+            <div class="inst-desc">المكان الذي يُستخدم لتحقيق أهداف تعليمية تقنية مثل الدخول لمواقع الإنترنت المتخصصة.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#EFF6FF;">🌍</div>
+          <div class="inst-body">
+            <div class="inst-title">البيئة المجتمعية</div>
+            <div class="inst-desc">الإطار الذي يجب أن ترتبط به الأهداف التعليمية لتستجيب لمتطلبات المجتمع وثقافته.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <div class="chapter-panel" id="chapter-3">
+    <div class="chapter-header ch-3">
+      <span class="ch-emoji">⚡</span>
+      الفصل الثالث: الإدارة الصفية واستراتيجيات التعليم
+    </div>
+    <div class="section-tabs" id="tabs-3">
+      <button class="tab-btn tab-3 active" onclick="openSection(3,'defs')">🧠 التعريفات</button>
+      <button class="tab-btn tab-3" onclick="openSection(3,'scientists')">🔬 العلماء</button>
+      <button class="tab-btn tab-3" onclick="openSection(3,'compare')">⚖️ المقارنات</button>
+      <button class="tab-btn tab-3" onclick="openSection(3,'places')">🏢 البيئات</button>
+    </div>
+    <div class="content-area">
+      <!-- DEFS -->
+      <div class="section-content active" id="ch3-defs">
+        <div class="flashcards-grid">
+          <div class="flashcard fc-amber">
+            <div class="fc-tag">تعريف أساسي</div>
+            <div class="fc-term"><span class="fc-term-icon">📋</span>الإدارة الصفية</div>
+            <div class="fc-def">جميع الخطوات والإجراءات اللازمة لبناء والحفاظ على بيئة صفية ملائمة لعمليتي التعليم والتعلم، وتشمل ما يقوم به المعلم من سلوكيات لفظية أو مباشرة أو غير مباشرة داخل غرفة الصف لتحقيق الأهداف التعليمية والتربوية المرسومة.</div>
+          </div>
+          <div class="flashcard fc-orange">
+            <div class="fc-tag">البيئة المادية</div>
+            <div class="fc-term"><span class="fc-term-icon">🏠</span>البيئة الفيزيقية المادية</div>
+            <div class="fc-def">تنظيم المكان وترتيبه ليعكس توقعات عالية ويؤثر بشكل إيجابي على سلوك الطفل، وتشمل الأثاث والإضاءة والتهوية والأدوات.</div>
+          </div>
+          <div class="flashcard fc-pink">
+            <div class="fc-tag">المناخ الاجتماعي</div>
+            <div class="fc-term"><span class="fc-term-icon">💗</span>المناخ العاطفي والاجتماعي</div>
+            <div class="fc-def">المناخ الذي تسوده العلاقات الإنسانية السوية والمودة والتراحم والوئام، حيث يشعر الطفل بالمحبة والألفة والقبول.</div>
+          </div>
+          <div class="flashcard fc-green">
+            <div class="fc-tag">الاستراتيجيات</div>
+            <div class="fc-term"><span class="fc-term-icon">🎯</span>استراتيجيات التعليم والتعلم</div>
+            <div class="fc-def">الطريقة والإجراءات التي يختارها المعلم لتوجيه نشاط الأطفال وإثارة دافعيتهم، وتتحدد بناءً على طبيعة الأهداف والمادة التعليمية وخصائص المتعلمين.</div>
+          </div>
+          <div class="flashcard fc-blue">
+            <div class="fc-tag">السلوك الإنساني</div>
+            <div class="fc-term"><span class="fc-term-icon">🧩</span>سلوك المتعلم</div>
+            <div class="fc-def">هو سلوك إنساني متعلم (سواء كان إيجابياً أو سلبياً) وبالتالي فهو قابل للتعديل، ويتم التفريق فيه بين السلوك السوي وغير السوي من حيث الشدة والتكرار والزمن والشكل.</div>
+          </div>
+          <div class="flashcard fc-purple">
+            <div class="fc-tag">إدارة الوقت</div>
+            <div class="fc-term"><span class="fc-term-icon">⏰</span>الوقت التعليمي</div>
+            <div class="fc-def">هو البرنامج الزمني المخصص للأنشطة التعليمية والذي يتم تحديده مسبقاً من قِبل إدارة المدرسة، وعلى المعلمة إدارته بفعالية داخل النشاط الواحد.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">Individual Teaching</div>
+            <div class="fc-term"><span class="fc-term-icon">👤</span>التعليم الفردي</div>
+            <div class="fc-def">نمط تعليمي يتضمن تحديد أهداف طويلة وقصيرة المدى على مستوى الطالب الواحد، مع اختيار الوسائل المناسبة وتنفيذ الجلسات التعليمية بما يلبي حاجاته الخاصة.</div>
+          </div>
+          <div class="flashcard fc-indigo">
+            <div class="fc-tag">Task Analysis</div>
+            <div class="fc-term"><span class="fc-term-icon">🔍</span>أسلوب تحليل المهمات</div>
+            <div class="fc-def">هو تجزئة المهمة التعليمية الكبرى إلى عدد من المكونات أو الخطوات الفرعية المتتابعة والمنظمة، بحيث يسهل على الطفل إتقانها خطوة بخطوة.</div>
+          </div>
+          <div class="flashcard fc-rose">
+            <div class="fc-tag">Shaping</div>
+            <div class="fc-term"><span class="fc-term-icon">🔧</span>أسلوب تشكيل السلوك</div>
+            <div class="fc-def">إجراء يعمل على تحليل السلوك المراد تعلمه إلى خطوات فرعية، وتعزيز كل خطوة تقترب تدريجياً من السلوك النهائي.</div>
+          </div>
+          <div class="flashcard fc-cyan">
+            <div class="fc-tag">Prompting</div>
+            <div class="fc-term"><span class="fc-term-icon">💡</span>أسلوب الحث</div>
+            <div class="fc-def">تقديم مثير تمييزي يحفز المتعلم على القيام بالاستجابة المطلوبة، ويرتبط عادة بالمعززات.</div>
+          </div>
+          <div class="flashcard fc-violet">
+            <div class="fc-tag">Fading</div>
+            <div class="fc-term"><span class="fc-term-icon">📉</span>أسلوب تقليل المساعدة التدريجي</div>
+            <div class="fc-def">تقليل المساعدات (اللفظية أو الإيحائية أو الجسمية) تدريجياً بعد تعلم المهارة لكي يعتمد المتعلم على نفسه.</div>
+          </div>
+          <div class="flashcard fc-lime">
+            <div class="fc-tag">Chaining</div>
+            <div class="fc-term"><span class="fc-term-icon">⛓️</span>أسلوب تسلسل السلوك</div>
+            <div class="fc-def">ربط عدد من أشكال السلوك المتتابعة معاً لتشكل في النهاية مهارة عامة مترابطة.</div>
+          </div>
+          <div class="flashcard fc-sky">
+            <div class="fc-tag">Modeling</div>
+            <div class="fc-term"><span class="fc-term-icon">👀</span>أسلوب النمذجة</div>
+            <div class="fc-def">تعلم استجابات جديدة عن طريق ملاحظة "نموذج" (المعلم أو الأقران) وتقليده.</div>
+          </div>
+          <div class="flashcard fc-emerald">
+            <div class="fc-tag">Positive Reinforcement</div>
+            <div class="fc-term"><span class="fc-term-icon">🌟</span>التعزيز الإيجابي</div>
+            <div class="fc-def">جميع الأحداث السارة التي تلي حدوث الاستجابة المرغوب فيها وتعمل على تكرار ظهورها وتقويتها.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENTISTS -->
+      <div class="section-content" id="ch3-scientists">
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 المنحى التشخيصي العلاجي (Diagnostic Remedial Approach)</div>
+          <div class="scientist-desc">الإطار النظري الأساسي لتعليم ذوي الاحتياجات الخاصة في الفصل الثالث، ويتضمن أربع مراحل: <strong>(1) تقييم الطفل ← (2) التخطيط ← (3) تنفيذ الخطة ← (4) تقييم الفاعلية)</strong>.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">📚 نموذج تدريب العمليات (Process Training Model)</div>
+          <div class="scientist-desc">يفترض أن المشكلات الأكاديمية ناتجة عن اضطرابات داخلية لدى الطفل (إدراكية، بصرية، حركية، لغوية) ويجب تصميم برامج تصحيحية لها.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🛠️ نموذج تدريب المهارات (Skill Training Model)</div>
+          <div class="scientist-desc">يركز على التدريس المباشر لمهارات محددة ضرورية لأداء مهمة معينة، وتجزئتها لوحدات صغيرة.</div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="section-content" id="ch3-compare">
+        <div class="compare-card" style="border-color:#F59E0B;">
+          <div class="compare-title" style="color:#D97706;">🏫 تصنيف الأوضاع التعليمية (البدائل التربوية)</div>
+          <div class="flashcards-grid">
+            <div class="flashcard fc-green">
+              <div class="fc-tag">الصف العادي</div>
+              <div class="fc-term"><span class="fc-term-icon">🏫</span>الصف العادي</div>
+              <div class="fc-def">دمج الطفل في الفصول العادية مع التنسيق بين معلم التربية الخاصة ومعلم الفصل العام.</div>
+            </div>
+            <div class="flashcard fc-blue">
+              <div class="fc-tag">الصف الخاص</div>
+              <div class="fc-term"><span class="fc-term-icon">🎯</span>الصف الخاص</div>
+              <div class="fc-def">صف مجهز لذوي احتياجات معينة (مثل التوحد أو الإعاقة العقلية) يعتمد أسلوب التعليم المنظم.</div>
+            </div>
+            <div class="flashcard fc-purple">
+              <div class="fc-tag">غرفة المصادر</div>
+              <div class="fc-term"><span class="fc-term-icon">📦</span>غرفة المصادر</div>
+              <div class="fc-def">غرفة داخل المدرسة العادية مجهزة بأركان تعليمية خاصة يستفيد منها الأطفال المدمجون لتلبية حاجات لا يوفرها الفصل العادي.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#F59E0B;">💡 أنواع الحث (Prompts)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">1</div><div><strong>الحث اللفظي:</strong> تعليمات منطوقة.</div></div>
+            <div class="list-item" style="background:#FFF7ED;"><div class="list-dot" style="background:#F97316;">2</div><div><strong>الحث الإيحائي:</strong> إشارات أو كروت.</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">3</div><div><strong>الحث الجسمي:</strong> مساعدة بدنية مباشرة.</div></div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#EC4899;">👀 أنواع النمذجة</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">●</div><div>حية، مصورة، مقصودة، غير مقصودة، فردية، جماعية.</div></div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#10B981;">⭐ تصنيف المعززات الإيجابية</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">1</div><div><strong>معززات أولية:</strong> مرتبطة بالحاجات البيولوجية كالطعام والشراب (مع التحذير من استخدامها بشكل مفرط لتجنب السمنة).</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">2</div><div><strong>معززات اجتماعية:</strong> لفظية (كلمات مدح) وغير لفظية (ابتسامة، إيماءة بالرأس، تربيت على الكتف).</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">3</div><div><strong>معززات نشاطية:</strong> السماح بنشاط محبب (لعب، مشاهدة فيديو، رسم).</div></div>
+            <div class="list-item" style="background:#FFF7ED;"><div class="list-dot" style="background:#F97316;">4</div><div><strong>معززات مادية:</strong> أشياء ملموسة (بالون، كرة، صلصال، أقلام).</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">5</div><div><strong>معززات رمزية:</strong> (نجوم، فيشات، درجات).</div></div>
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">6</div><div><strong>معززات الجماعة والأقران:</strong> تعزيز المجموعة كلها عند تحقيق هدف مشترك.</div></div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#8B5CF6;">
+          <div class="compare-title" style="color:#7C3AED;">⚖️ الفرق بين "تشكيل السلوك" و"تسلسل السلوك"</div>
+          <div class="compare-table">
+            <div class="compare-col col-a">
+              <div class="compare-col-title">التشكيل (Shaping)</div>
+              يتعامل مع سلوك واحد يتم تجزئته لمهام فرعية.
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">التسلسل (Chaining)</div>
+              يتعامل مع عدد من السلوكيات المتتابعة المترابطة التي تشكل سلوكاً عاماً.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="section-content" id="ch3-places">
+        <div class="list-card">
+          <div class="list-title" style="border-color:#F59E0B;">📦 أركان غرفة المصادر</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">📖</div><div>ركن القراءة والكتابة.</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">🔢</div><div>ركن الرياضيات والمفاهيم.</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">🎮</div><div>ركن الألعاب التعليمية.</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">📺</div><div>ركن الوسائل المرئية والمسموعة.</div></div>
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">👥</div><div>الركن الفردي وأركان العمل الجماعي.</div></div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#10B981;">✅ شروط تنظيم البيئة المادية (داخل قاعة النشاط)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">1</div><div>استخدام طاولات وكراسي يسهل تحريكها.</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">2</div><div>إزالة مشتتات الانتباه (اللوحات غير المرتبطة بالنشاط).</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">3</div><div>تغطية النوافذ والأبواب التي تسمح بالانشغال خارج الفصل.</div></div>
+            <div class="list-item" style="background:#FFF7ED;"><div class="list-dot" style="background:#F97316;">4</div><div>استخدام سجاد ذو لون سادة لامتصاص الأصوات.</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">5</div><div>وضع أسهم وإشارات لتحديد مواقع الأشياء في القاعة.</div></div>
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">6</div><div>تحديد حدود ملموسة لكل ركن من أركان النشاط.</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">7</div><div>وضع الأركان الهادئة بعيداً عن الأركان الصاخبة.</div></div>
+          </div>
+        </div>
+
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FDF2F8;">🏨</div>
+          <div class="inst-body">
+            <div class="inst-title">مؤسسات الإقامة الكاملة</div>
+            <div class="inst-desc">كبديل تربوي للأطفال الذين يحتاجون رعاية مكثفة وشاملة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <div class="chapter-panel" id="chapter-4">
+    <div class="chapter-header ch-4">
+      <span class="ch-emoji">⭐</span>
+      الفصل الرابع: الأنشطة التعليمية
+    </div>
+    <div class="section-tabs" id="tabs-4">
+      <button class="tab-btn tab-4 active" onclick="openSection(4,'defs')">🧠 التعريفات</button>
+      <button class="tab-btn tab-4" onclick="openSection(4,'scientists')">🔬 العلماء</button>
+      <button class="tab-btn tab-4" onclick="openSection(4,'compare')">⚖️ المقارنات</button>
+      <button class="tab-btn tab-4" onclick="openSection(4,'places')">🏢 البيئات</button>
+    </div>
+    <div class="content-area">
+      <!-- DEFS -->
+      <div class="section-content active" id="ch4-defs">
+        <div class="flashcards-grid">
+          <div class="flashcard fc-green">
+            <div class="fc-tag">تعريف أساسي</div>
+            <div class="fc-term"><span class="fc-term-icon">🎨</span>الأنشطة التعليمية</div>
+            <div class="fc-def">الممارسات التعليمية التي يؤديها المتعلمون داخل قاعة النشاط بالروضة أو خارجها كجزء من عملية التعلم والتعليم المقصودة بإشراف المعلمة؛ بقصد إكسابهم الخبرات والمهارات في المجالات المعرفية والوجدانية والنفس حركية والاجتماعية.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">الركن الرابع للمنهج</div>
+            <div class="fc-term"><span class="fc-term-icon">🌿</span>الركن الرابع للمنهج</div>
+            <div class="fc-def">المصطلح الذي يطلقه الكتاب على "الأنشطة التعليمية" باعتبارها المكون المكمل للأهداف والمحتوى والتقويم، والتي تجيب عن سؤالي (كيف نعلّم؟ وكيف نتعلم؟).</div>
+          </div>
+          <div class="flashcard fc-emerald">
+            <div class="fc-tag">التعلم الفعال</div>
+            <div class="fc-term"><span class="fc-term-icon">💥</span>التعلم الفعال</div>
+            <div class="fc-def">نمط من التعلم يفعّل دور المتعلم ليكون مشاركاً وباحثاً عن المعلومة بشتى الوسائل، وليس مجرد متلقٍ سلبي لها.</div>
+          </div>
+          <div class="flashcard fc-lime">
+            <div class="fc-tag">Learning Activities</div>
+            <div class="fc-term"><span class="fc-term-icon">📝</span>أنشطة التعلم</div>
+            <div class="fc-def">هي المتطلبات والأعمال التي يقوم بها المتعلم لتساعده في اكتساب وتنمية خبراته، مثل جمع المعلومات، إجراء التجارب، والقيام بالزيارات.</div>
+          </div>
+          <div class="flashcard fc-green">
+            <div class="fc-tag">Instructional Activities</div>
+            <div class="fc-term"><span class="fc-term-icon">🤝</span>الأنشطة التعليمية</div>
+            <div class="fc-def">أعمال ومهام يقوم بها المعلم والمتعلم معاً لإضفاء المتعة والتشويق على العملية التعليمية وتيسير نقل الخبرات.</div>
+          </div>
+          <div class="flashcard fc-sky">
+            <div class="fc-tag">الأنشطة الصفية</div>
+            <div class="fc-term"><span class="fc-term-icon">🏫</span>الأنشطة الصفية</div>
+            <div class="fc-def">الأنشطة التي تتم بنظام داخل قاعات النشاط في المؤسسات التعليمية لدعم عملية التعلم.</div>
+          </div>
+          <div class="flashcard fc-blue">
+            <div class="fc-tag">الأنشطة العملية</div>
+            <div class="fc-term"><span class="fc-term-icon">🔬</span>الأنشطة المعلمية (العملية)</div>
+            <div class="fc-def">أنشطة ملموسة تعتمد على إجراء التجارب العملية والتدريبات في معامل العلوم أو اللغات أو الحاسب.</div>
+          </div>
+          <div class="flashcard fc-orange">
+            <div class="fc-tag">الأنشطة اللاصفية</div>
+            <div class="fc-term"><span class="fc-term-icon">🌍</span>الأنشطة غير الصفية (اللاصفية)</div>
+            <div class="fc-def">الأنشطة التي يمارسها المعلم أو المتعلم خارج جدران القاعة، مثل الرحلات والقراءات الحرة، بهدف إثراء المنهج وربطه بالواقع.</div>
+          </div>
+          <div class="flashcard fc-fuchsia">
+            <div class="fc-tag">للموهوبين</div>
+            <div class="fc-term"><span class="fc-term-icon">🌟</span>الأنشطة الإثرائية</div>
+            <div class="fc-def">أنشطة تقدم للمتعلمين ذوي القدرات والمهارات العالية (الموهوبين) لتحدي قدراتهم وتنميتها.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">لذوي الصعوبات</div>
+            <div class="fc-term"><span class="fc-term-icon">🩺</span>الأنشطة العلاجية</div>
+            <div class="fc-def">أنشطة تصمم للمتعلمين الذين يواجهون صعوبات أو ليس لديهم قدرات ومهارات عالية لمعالجة جوانب القصور لديهم.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENTISTS -->
+      <div class="section-content" id="ch4-scientists">
+        <div class="scientist-card">
+          <div class="scientist-name">📘 منظومة المعايير القومية للتعليم بمصر (إصدار وزارة التربية والتعليم 2003م)</div>
+          <div class="scientist-desc">الإطار المرجعي الأساسي في الفصل الرابع لتصميم وتنفيذ الأنشطة التعليمية، ويركز على: وحدة المعرفة، عمليات التفكير المختلفة، إدارة بيئة التعلم الفعالة، واستخدام مصادر وأساليب متنوعة للتقويم.</div>
+        </div>
+        <div class="highlight-box hb-green">
+          <div class="hb-icon">💡</div>
+          <div>لم يرد ذكر أسماء علماء بأعيانهم في هذا الفصل، حيث انصبّ التركيز على <strong>الدور الحديث للمعلم (كمصمم ومنظم)</strong> بدلاً من الدور التقليدي (كناقل للمعلومات).</div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="section-content" id="ch4-compare">
+        <div class="list-card">
+          <div class="list-title" style="border-color:#10B981;">📊 تصنيفات الأنشطة التعليمية (6 أسس مختلفة)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">1</div><div><strong>حسب الدور:</strong> أنشطة تعلم – أنشطة تعليمية.</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">2</div><div><strong>حسب المكان:</strong> صفية داخل القاعة – لاصفية خارج القاعة.</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">3</div><div><strong>حسب المجال:</strong> علمية، لغوية، فنية، رياضية، ثقافية، اجتماعية، سياسية.</div></div>
+            <div class="list-item" style="background:#FFF7ED;"><div class="list-dot" style="background:#F97316;">4</div><div><strong>حسب الهدف:</strong> استدلالي، استكشافي، استنتاجي، تدريبي، تنمية عمليات، تنمية مهارات، تنمية معارف، تنمية ميول، ترفيهي.</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">5</div><div><strong>حسب الحواس:</strong> سمعية، بصرية، حركية.</div></div>
+            <div class="list-item" style="background:#FDF2F8;"><div class="list-dot" style="background:#EC4899;">6</div><div><strong>حسب القرب من الواقع:</strong> من الخبرات المباشرة إلى الرموز اللفظية المجردة.</div></div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#10B981;">
+          <div class="compare-title" style="color:#047857;">🔄 المقارنة الجوهرية بين الأنشطة الإثرائية والعلاجية</div>
+          <div class="compare-table">
+            <div class="compare-col col-a" style="background:#FDF2F8; border-color:#F9A8D4;">
+              <div class="compare-col-title" style="color:#BE185D;">🩺 النشاط العلاجي</div>
+              • يتطلب المعرفة<br>
+              • يعطي زمناً أطول<br>
+              • مفاهيمه بسيطة (مهارات أساسية)<br>
+              • يتضمن خطوطاً عريضة واضحة<br>
+              • يعتمد على مدخلات عديدة (صور/تقليد)<br>
+              • يتطلب الإعادة<br>
+              • يعزز العمل ضمن القدرة
+            </div>
+            <div class="compare-col col-c" style="background:#ECFDF5; border-color:#6EE7B7;">
+              <div class="compare-col-title" style="color:#047857;">🌟 النشاط الإثرائي</div>
+              • يتطلب الإنتاج<br>
+              • يعطي زمناً أقصر<br>
+              • يتطلب عملاً مستقلاً<br>
+              • يحدد المتعلم فيه مصادر المعرفة<br>
+              • مفاهيمه معقدة (مهارات عليا)<br>
+              • يتطلب التخيل<br>
+              • يتجنب الإعادة<br>
+              • يعزز العمل على مستوى عالٍ من القدرة
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <div class="steps-title">⚙️ مراحل تنفيذ النشاط وقواعدها</div>
+          <div class="step-item">
+            <div class="step-num" style="background:#10B981;">1</div>
+            <div class="step-text"><strong>قبل التنفيذ:</strong> اختيار النشاط المناسب، التأكد من إمكانية التنفيذ، تجهيز المتطلبات، تهيئة المكان.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num" style="background:#3B82F6;">2</div>
+            <div class="step-text"><strong>عند التنفيذ:</strong> التمهيد، مراعاة التوقيت والمكان، العرض المشوق، التأكد من التفاعل، إتاحة مشاركة الأطفال، عدم ازدحام الأنشطة، التنسيق والتكامل.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num" style="background:#EC4899;">3</div>
+            <div class="step-text"><strong>بعد التنفيذ:</strong> التقويم لمعرفة الفعالية، تحديد الأنشطة المفضلة للأطفال، تسجيل التقارير في سجل النشاط.</div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#3B82F6;">👩‍🏫 مجالات دور المعلم الحديث في الأنشطة</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">1</div><div>تصميم التعليم</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">2</div><div>توظيف التقنيات</div></div>
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">3</div><div>تشجيع تفاعل المتعلمين</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">4</div><div>تطوير التعلم الذاتي</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="section-content" id="ch4-places">
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#ECFDF5;">💻</div>
+          <div class="inst-body">
+            <div class="inst-title">معمل الوسائط التعليمية</div>
+            <div class="inst-desc">البيئة التقنية التي تستخدم للدخول لمواقع الإنترنت المتخصصة المرتبطة بالنشاط.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#EFF6FF;">🔬</div>
+          <div class="inst-body">
+            <div class="inst-title">المعامل المتخصصة</div>
+            <div class="inst-desc">تشمل معامل العلوم (للتجارب)، معامل اللغات، ومعامل الحاسب الآلي.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFFBEB;">🌿</div>
+          <div class="inst-body">
+            <div class="inst-title">البيئات الخارجية (خارج أسوار المؤسسة)</div>
+            <div class="inst-desc">المزارع، المصانع، المتاحف العلمية، المحميات الطبيعية، وحدائق الحيوان.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#F5F3FF;">📚</div>
+          <div class="inst-body">
+            <div class="inst-title">المكتبة</div>
+            <div class="inst-desc">المكان المخصص للأنشطة اللغوية والثقافية والبحث في المعاجم والقواميس.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FDF2F8;">🎡</div>
+          <div class="inst-body">
+            <div class="inst-title">أركان النشاط</div>
+            <div class="inst-desc">البيئة التنظيمية داخل القاعة التي تتيح العمل في مجموعات صغيرة.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFF7ED;">🤲</div>
+          <div class="inst-body">
+            <div class="inst-title">بيئة النشاط الاجتماعي</div>
+            <div class="inst-desc">تشمل الجمعيات التعاونية المدرسية، ومشروعات حماية البيئة والنظافة داخل الروضة.</div>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <div class="list-title" style="border-color:#10B981;">📋 المستويات المعيارية للأنشطة (وفق معايير 2003م)</div>
+          <div class="list-items">
+            <div class="list-item" style="background:#ECFDF5;"><div class="list-dot" style="background:#10B981;">1</div><div>الاستناد لمفهوم <strong>وحدة المعرفة</strong> (التكامل بين المجالات).</div></div>
+            <div class="list-item" style="background:#EFF6FF;"><div class="list-dot" style="background:#3B82F6;">2</div><div>اشتمال الأنشطة على <strong>عمليات التفكير المختلفة</strong> (حل المشكلات، التوجيه الذاتي).</div></div>
+            <div class="list-item" style="background:#FFFBEB;"><div class="list-dot" style="background:#F59E0B;">3</div><div><strong>إدارة بيئة تعلم فعالة</strong> (مناخ آمن، ضوابط سلوك، توظيف الوقت).</div></div>
+            <div class="list-item" style="background:#F5F3FF;"><div class="list-dot" style="background:#8B5CF6;">4</div><div>استخدام <strong>مصادر وأساليب متنوعة للتقويم</strong> (جمع الأدلة، التقويم الذاتي، إعداد التقارير).</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 5 ==================== -->
+  <div class="chapter-panel" id="chapter-5">
+    <div class="chapter-header ch-5">
+      <span class="ch-emoji">📊</span>
+      الفصل الخامس: التقويم التربوي
+    </div>
+    <div class="section-tabs" id="tabs-5">
+      <button class="tab-btn tab-5 active" onclick="openSection(5,'defs')">🧠 التعريفات</button>
+      <button class="tab-btn tab-5" onclick="openSection(5,'scientists')">🔬 العلماء</button>
+      <button class="tab-btn tab-5" onclick="openSection(5,'compare')">⚖️ المقارنات</button>
+      <button class="tab-btn tab-5" onclick="openSection(5,'places')">🏢 البيئات</button>
+    </div>
+    <div class="content-area">
+      <!-- DEFS -->
+      <div class="section-content active" id="ch5-defs">
+        <div class="flashcards-grid">
+          <div class="flashcard fc-blue">
+            <div class="fc-tag">لغةً</div>
+            <div class="fc-term"><span class="fc-term-icon">📖</span>التقويم - لغةً</div>
+            <div class="fc-def">يعني التعديل والاستواء، ويشير إلى بيان قيمة الشيء، أو تعديل ما اعوج منه.</div>
+          </div>
+          <div class="flashcard fc-sky">
+            <div class="fc-tag">Evaluation - تربوياً</div>
+            <div class="fc-term"><span class="fc-term-icon">🎯</span>التقويم - تربوياً</div>
+            <div class="fc-def">عملية منهجية تقوم على أسس علمية تستهدف إصدار حكم بدقة وموضوعية على مدخلات ومخرجات أي عملية تعليمية، ثم تحديد نقاط القصور والقوة واتخاذ الوسائل لتحسين الأداء.</div>
+          </div>
+          <div class="flashcard fc-purple">
+            <div class="fc-tag">Alternative Assessment</div>
+            <div class="fc-term"><span class="fc-term-icon">🔄</span>التقويم البديل</div>
+            <div class="fc-def">مفهوم حديث ظهر في التسعينات يعتمد على ممارسات بديلة للاختبارات التقليدية.</div>
+          </div>
+          <div class="flashcard fc-green">
+            <div class="fc-tag">Performance Assessment</div>
+            <div class="fc-term"><span class="fc-term-icon">🏃</span>تقويم الأداء</div>
+            <div class="fc-def">تقويم يركز على قياس قدرة المتعلم على أداء مهام محددة في مواقف واقعية.</div>
+          </div>
+          <div class="flashcard fc-teal">
+            <div class="fc-tag">Authentic Assessment</div>
+            <div class="fc-term"><span class="fc-term-icon">✅</span>التقويم الحقيقي</div>
+            <div class="fc-def">تقويم يعتمد على ملاحظة الأداء المباشر بعيداً عن اختبارات الورقة والقلم.</div>
+          </div>
+          <div class="flashcard fc-orange">
+            <div class="fc-tag">Formative Evaluation</div>
+            <div class="fc-term"><span class="fc-term-icon">🔍</span>التقويم التكويني</div>
+            <div class="fc-def">تقويم يبدأ قبيل عملية التعلم ويستمر معها، وله وظائف تشخيصية وعلاجية، ويهدف لتحديد مستوى البداية وتوفير تغذية راجعة مستمرة.</div>
+          </div>
+          <div class="flashcard fc-indigo">
+            <div class="fc-tag">Summative Evaluation</div>
+            <div class="fc-term"><span class="fc-term-icon">📑</span>التقويم النهائي</div>
+            <div class="fc-def">تقويم يجري في نهاية الفترة المحددة للبرنامج التعليمي، وتستخدم نتائجه عادة للنقل أو منح الشهادات أو مقارنة المستويات.</div>
+          </div>
+          <div class="flashcard fc-pink">
+            <div class="fc-tag">Validity</div>
+            <div class="fc-term"><span class="fc-term-icon">🎯</span>الصدق</div>
+            <div class="fc-def">أن تقيس الوسيلة الشيء الذي وضعت لتقويمه فعلياً دون التأثر بعوامل أخرى.</div>
+          </div>
+          <div class="flashcard fc-emerald">
+            <div class="fc-tag">Reliability</div>
+            <div class="fc-term"><span class="fc-term-icon">🔒</span>الثبات</div>
+            <div class="fc-def">أن يكون التقويم متسقاً مع نفسه، بحيث تعطي الوسيلة النتائج ذاتها إذا استخدمت بصورة متكافئة في ظروف مماثلة.</div>
+          </div>
+          <div class="flashcard fc-sky">
+            <div class="fc-tag">Objectivity</div>
+            <div class="fc-term"><span class="fc-term-icon">⚖️</span>الموضوعية</div>
+            <div class="fc-def">عدم تأثر نتائج التقويم بالعوامل الشخصية أو المزاجية للمُقوِّم.</div>
+          </div>
+          <div class="flashcard fc-violet fc-full">
+            <div class="fc-tag">Portfolio - ملف الإنجاز</div>
+            <div class="fc-term"><span class="fc-term-icon">📁</span>ملف الإنجاز (البورتفليو)</div>
+            <div class="fc-def">حافظة تتضمن نماذج مما أنتجه الطفل من إنتاجات ومهارات وأنشطة وخبرات خلال فترة معينة، لتقويم أدائه في جوانبه المتعددة (الأكاديمية، الفنية، اللغوية، الرياضية، والعلمية).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENTISTS -->
+      <div class="section-content" id="ch5-scientists">
+        <div class="scientist-card">
+          <div class="scientist-name">📚 ابن منظور</div>
+          <div class="scientist-desc">أشار إليه الكتاب في تعريف التقويم لغةً بمعنى قيمة الشيء.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🌟 الخليفة عمر بن الخطاب رضي الله عنه</div>
+          <div class="scientist-desc">ورد قوله الشهير كاستشهاد تربوي على مفهوم التقويم: <strong>"من رأى منكم فيّ اعوجاجاً فليقومه"</strong>.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 جود (Good)</div>
+          <div class="scientist-desc">عرف التقويم بأنه عملية التأكد أو الحكم على قيمة أو كمية الشيء عن طريق تثمينه بعناية.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 هيجي (Heagy)</div>
+          <div class="scientist-desc">اتفق مع "جود" في أن التقويم هو العملية المستخدمة لتقدير قيمة الشيء.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 نيجي (Neaghy)</div>
+          <div class="scientist-desc">يرى أن التقويم هو الأسلوب الذي تستعمل فيه البيانات التي جُمعت بواسطة القياس كأساس لإصدار الأحكام.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 هوسان (Howsan)</div>
+          <div class="scientist-desc">عرف التقويم بأنه العملية التي تتضمن إصدار حكم على أساس دليل متعلق بتحقيق أهداف محددة.</div>
+        </div>
+        <div class="scientist-card">
+          <div class="scientist-name">🔬 بلير (Plair)</div>
+          <div class="scientist-desc">يرى أن توجيه الوالدين تربوياً يتطلب مهارة من المربي وقدرة على معايشة العصر.</div>
+        </div>
+      </div>
+
+      <!-- COMPARE -->
+      <div class="section-content" id="ch5-compare">
+        <div class="compare-card" style="border-color:#3B82F6;">
+          <div class="compare-title" style="color:#1D4ED8;">📅 الفرق بين التقويم التكويني والتقويم النهائي</div>
+          <div class="compare-table">
+            <div class="compare-col col-a">
+              <div class="compare-col-title">التكويني (Formative)</div>
+              يبدأ مع التعلم، وظيفته تشخيصية وعلاجية، يحدد معدل خطوات التعلم، ويعطي تغذية راجعة فورية.
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">النهائي (Summative)</div>
+              يجري في نهاية الفترة، وظيفته تقريرية (نقل/شهادات)، ويستخدم لمقارنة مستويات الإنجاز الكلية.
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#10B981;">
+          <div class="compare-title" style="color:#047857;">📋 تصنيف وظائف التقويم</div>
+          <div class="compare-table">
+            <div class="compare-col col-c">
+              <div class="compare-col-title">وظائف تعليمية</div>
+              • تحديد عوامل التقدم والتأخر<br>
+              • التوجيه والإرشاد الأكاديمي<br>
+              • الكشف عن الحاجات والميول<br>
+              • إيجاد أساليب معالجة التأخر الدراسي
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">وظائف تنظيمية</div>
+              • تعديل الأهداف<br>
+              • ترتيب الأولويات<br>
+              • الحكم على فاعلية التجارب التربوية<br>
+              • مساعدة الروضة في معرفة الصعوبات التي تواجهها
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-card" style="border-color:#EC4899;">
+          <div class="compare-title" style="color:#BE185D;">👨‍👩‍👧 المقارنة بين وسائل التواصل الفردية والجماعية مع الأسر</div>
+          <div class="compare-table">
+            <div class="compare-col col-a">
+              <div class="compare-col-title">التواصل الفردي</div>
+              <strong>غير رسمي:</strong> أحاديث بداية ونهاية اليوم، الاتصالات الهاتفية في المناسبات، "برقيات تهاني" قصيرة.<br><br>
+              <strong>رسمي:</strong> المقابلة الشخصية (لإبراز الدوافع الدفينة)، والزيارات المنزلية (Home visit) للتعرف على البيئة الأسرية وتفاعل الوالدين مع طفلهما.
+            </div>
+            <div class="compare-col col-b">
+              <div class="compare-col-title">التواصل الجماعي</div>
+              <strong>اللقاءات الجماعية:</strong> لمناقشة مشكلات تربوية متشابهة لمجموعة أطفال.<br><br>
+              <strong>الرسائل الإخبارية:</strong> مواد مكتوبة تحمل معلومات وتخطيطات للفترة القادمة.<br><br>
+              <strong>ندوات الوالدين:</strong> لمناقشة موضوعات مشتركة (مثل الطفل المدلل أو المحروم).<br><br>
+              <strong>لوحات البيانات والنشرات:</strong> وسيلة بصرية عاجلة لتوصيل المعلومات بتنسيق جذاب.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="section-content" id="ch5-places">
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#EFF6FF;">📚</div>
+          <div class="inst-body">
+            <div class="inst-title">منظومة المنهج</div>
+            <div class="inst-desc">البيئة الكبرى التي يعد التقويم مكوناً أساسياً فيها، حيث يؤثر ويتأثر بالأهداف والأنشطة والوسائل.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FDF2F8;">🏡</div>
+          <div class="inst-body">
+            <div class="inst-title">المنزل (البيئة الأسرية)</div>
+            <div class="inst-desc">المؤسسة الشريكة الأولى للروضة؛ حيث يتم تقويم أداء الطفل من خلال ملاحظة سلوكه في المنزل وربطه بتعلمه في الروضة.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#ECFDF5;">🏫</div>
+          <div class="inst-body">
+            <div class="inst-title">قاعة الصف (الروضة)</div>
+            <div class="inst-desc">المكان الذي يتم فيه تنفيذ التقويم المستمر ومراقبته، وتوثيق ملاحظات المعلمة اليومية.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#FFFBEB;">📢</div>
+          <div class="inst-body">
+            <div class="inst-title">لوحة البيانات (داخل الروضة)</div>
+            <div class="inst-desc">مكان مخصص لعرض المعلومات العاجلة والأدلة الإخبارية للأسر بشكل منسق وجذاب.</div>
+          </div>
+        </div>
+        <div class="inst-card">
+          <div class="inst-icon" style="background:#F5F3FF;">📁</div>
+          <div class="inst-body">
+            <div class="inst-title">ملف الإنجاز (البورتفوليو التنظيمي)</div>
+            <div class="inst-desc">بيئة توثيقية مقسمة إلى أقسام ملونة أو معبرة، تحتوي على: اسم الطفل، صورته، نماذج أعماله، استمارات التقييم المتدرجة، وأدلة الشواهد.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  🌟 الكبسولات الذهبية الخمس · مادة التدريب الميداني · التربية الخاصة 🌟<br>
+  <small>صُمِّمت بحب لتسهيل المذاكرة ليلة الامتحان 💜</small>
+</div>
+
+<script>
+// ===== BACKGROUND BUBBLES =====
+(function() {
+  const container = document.getElementById('bgBubbles');
+  const colors = ['#8B5CF6','#EC4899','#10B981','#F59E0B','#3B82F6','#F97316','#14B8A6'];
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 30 + Math.random() * 120;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      animation-duration:${8+Math.random()*20}s;
+      animation-delay:${-Math.random()*20}s;
+    `;
+    container.appendChild(b);
+  }
+})();
+
+// ===== OPEN CHAPTER =====
+let currentChapter = null;
+function openChapter(num) {
+  // Close all panels
+  document.querySelectorAll('.chapter-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.capsule-btn').forEach(b => b.classList.remove('active'));
+
+  if (currentChapter === num) {
+    currentChapter = null;
+    return;
+  }
+  currentChapter = num;
+
+  const panel = document.getElementById('chapter-' + num);
+  if (panel) {
+    panel.classList.add('active');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('.capsule-btn')[num - 1].classList.add('active');
+}
+
+// ===== OPEN SECTION TAB =====
+function openSection(chNum, sectionKey) {
+  const tabsContainer = document.getElementById('tabs-' + chNum);
+  const tabs = tabsContainer.querySelectorAll('.tab-btn');
+
+  const sectionMap = { 'defs': 0, 'scientists': 1, 'compare': 2, 'places': 3 };
+  const idx = sectionMap[sectionKey];
+
+  // Update tab active states
+  tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+
+  // Update content sections within the chapter
+  const panel = document.getElementById('chapter-' + chNum);
+  const sections = panel.querySelectorAll('.section-content');
+  sections.forEach((s, i) => s.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>
